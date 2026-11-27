@@ -23,7 +23,7 @@ Every Book button opens WhatsApp with the treatment, duration and price filled i
 
 ## Before going live
 1. Put the WhatsApp number in `js/main.js` → `WHATSAPP_NUMBER` (e.g. `2348012345678`). Until then, booking buttons open Instagram.
-2. Replace the remaining `[YOUR PRICE]` (products), `[YOUR NUMBER]` and `[ADD YOUR STORY…]` placeholder.
+2. Review the demo prices (treatments and products), replace `[YOUR NUMBER]` and the `[ADD YOUR STORY…]` placeholder.
 3. Swap stock photos in `assets/images/` for your own shoot when ready (keep the same file names).
 
 ## Photo credits
