@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
 
-  // ---------- Page curtain: lift on load, drop before leaving ----------
+  // ---------- Loader: drop, ripple, breath; page opens like a ripple ----------
   const curtain = document.querySelector('.curtain');
   const markReady = () => {
     if (root.classList.contains('is-ready')) return;
@@ -95,14 +95,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (curtain && motionOK) {
     const first = root.classList.contains('first');
-    const minHold = new Promise((r) => setTimeout(r, first ? 1300 : 150));
+    // First visit: wait for the breath to finish (plus a beat), never longer than 5s.
+    const minHold = new Promise((r) => {
+      if (!first) { setTimeout(r, 250); return; }
+      let done = false;
+      const finish = () => { if (!done) { done = true; setTimeout(r, 350); } };
+      curtain.querySelector('.breath')?.addEventListener('animationend', finish, { once: true });
+      setTimeout(finish, 5000);
+    });
     const heroImg = document.querySelector('.slide.is-active img, .ph-media img');
     const imgReady = new Promise((r) => {
       if (!heroImg || heroImg.complete) return r();
       heroImg.addEventListener('load', r, { once: true });
       heroImg.addEventListener('error', r, { once: true });
     });
-    const cap = new Promise((r) => setTimeout(r, 3200));
+    const cap = new Promise((r) => setTimeout(r, 3000));
     Promise.all([minHold, Promise.race([imgReady, cap])]).then(() => {
       curtain.classList.add('is-up');
       setTimeout(markReady, 250);
@@ -117,21 +124,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (url.origin !== location.origin) return;
       if (url.pathname === location.pathname && url.hash) return; // in-page anchor
       e.preventDefault();
-      curtain.classList.remove('is-up');
       curtain.classList.add('is-covering');
-      curtain.style.transition = 'none';
-      curtain.style.transform = 'translateY(101%)';
-      curtain.offsetHeight; // reflow
-      curtain.style.transition = 'transform .6s cubic-bezier(.65,0,.35,1)';
-      curtain.style.transform = 'translateY(0)';
-      setTimeout(() => { location.href = url.href; }, 620);
+      curtain.classList.remove('is-up'); // ripple closes back to the centre
+      setTimeout(() => { location.href = url.href; }, 720);
     });
 
     // Restore when coming back via the browser's back button (bfcache)
     window.addEventListener('pageshow', (e) => {
       if (!e.persisted) return;
-      curtain.style.transition = '';
-      curtain.style.transform = '';
       curtain.classList.remove('is-covering');
       curtain.classList.add('is-up');
     });
