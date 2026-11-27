@@ -116,25 +116,6 @@
     });
   }
 
-  /* ---------- Cities: photo follows the pointer (desktop mouse only) ---------- */
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const list = document.querySelector('.city-list');
-    const float = document.querySelector('.city-float');
-    if (list && float) {
-      const imgs = [...float.querySelectorAll('img')];
-      const fx = gsap.quickTo(float, 'x', { duration: 0.6, ease: 'power3.out' });
-      const fy = gsap.quickTo(float, 'y', { duration: 0.6, ease: 'power3.out' });
-      list.addEventListener('pointermove', (e) => { fx(e.clientX); fy(e.clientY); });
-      list.querySelectorAll('.city-row').forEach((row, k) => {
-        row.addEventListener('pointerenter', () => {
-          imgs.forEach((im, j) => im.classList.toggle('on', j === k));
-          gsap.to(float, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'power3.out' });
-        });
-      });
-      list.addEventListener('pointerleave', () => gsap.to(float, { autoAlpha: 0, scale: 0.85, duration: 0.4, ease: 'power2.out' }));
-    }
-  }
-
   window.addEventListener('load', () => ScrollTrigger.refresh());
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();

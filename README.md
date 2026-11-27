@@ -28,3 +28,15 @@ Every Book button opens WhatsApp with the treatment, duration and price filled i
 
 ## Photo credits
 All photos are from Unsplash (free to use under the Unsplash License). Original photo IDs are in `CREDITS.md`.
+
+## Logo
+
+The logo kit is in `assets/logo/`:
+
+- `luxtouch-logo.svg` / `.png`: stacked logo for light backgrounds.
+- `luxtouch-logo-ivory.svg`, `luxtouch-logo-dark.png`: the same for dark backgrounds.
+- `luxtouch-logo-horizontal.svg`, `luxtouch-logo-ivory-horizontal.svg`: one-line versions for headers, letterheads and email signatures.
+- `lt-mark.svg` (gold), `lt-mark-ink.svg`, `lt-mark-ivory.svg`, `lt-mark-512.png`: the LT mark on its own (profile pictures, stamps, packaging).
+- `favicon.svg`, `apple-touch-icon.png`: browser tab and home-screen icons.
+
+The fonts are embedded in the SVG files, so they look the same everywhere. The site draws the mark from an inline `<symbol id="lt-mark">` at the top of each page.

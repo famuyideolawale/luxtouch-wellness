@@ -143,12 +143,9 @@ p { margin: 0; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header-h); transition: height .5s var(--ease-out); }
 .is-solid .nav { height: 72px; }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; position: relative; z-index: 2; }
-.brand-mark {
-  width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--gold);
-  display: grid; place-items: center; font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: .02em;
-  transition: transform .9s var(--ease-out), background-color .5s;
-}
-.brand:hover .brand-mark { transform: rotate(-12deg); background: rgba(176, 141, 87, .14); }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.brand-mark { width: 46px; height: 46px; flex: none; overflow: visible; transition: transform .9s var(--ease-out); }
+@media (hover: hover) { .brand:hover .brand-mark { transform: translateY(-2px); } }
 .brand-name { display: flex; flex-direction: column; line-height: 1.1; white-space: nowrap; }
 .brand-name strong { font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: .2em; }
 .brand-name small { font-size: 10px; letter-spacing: .5em; opacity: .7; }
@@ -167,11 +164,11 @@ p { margin: 0; }
 .menu-open .nav-toggle span:nth-child(2) { top: 24px; transform: rotate(-45deg); }
 
 /* ---------- Loader: one drop of oil, a ripple, one slow breath ----------
-   First visit (html.first) plays the full ritual, about 3.3s:
-     0.2s  a gold drop falls          0.9s  it lands and ripples outward
-     1.0s  the ripple settles into the LT ring
-     1.4s  the ring breathes in ("Breathe in") then out ("and relax")
-     3.3s  the page opens from the centre like a widening ripple
+   First visit (html.first) plays the full ritual, about 6s:
+     0.45s a gold drop falls          1.55s it lands and ripples outward
+     1.7s  the ripple settles into the LT mark
+     2.5s  the mark breathes in ("Breathe in") then out ("and relax")
+     6.2s  the page opens from the centre through a soft, wide ripple
    Every later page shows only the ring, then the same opening.          */
 @property --iris { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 .curtain { display: none; }
@@ -181,50 +178,50 @@ p { margin: 0; }
   position: fixed; inset: 0; z-index: 120;
   background: var(--ivory); color: var(--ink);
   pointer-events: none;
-  -webkit-mask: radial-gradient(circle at 50% 50%, transparent calc(var(--iris) - 8%), #000 var(--iris));
-  mask: radial-gradient(circle at 50% 50%, transparent calc(var(--iris) - 8%), #000 var(--iris));
-  transition: --iris .75s cubic-bezier(.65, 0, .35, 1);
-  animation: curtainFailsafe 0s 7s forwards;
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent calc(var(--iris) - 34%), rgba(0,0,0,.55) calc(var(--iris) - 14%), #000 var(--iris));
+  mask: radial-gradient(circle at 50% 50%, transparent calc(var(--iris) - 34%), rgba(0,0,0,.55) calc(var(--iris) - 14%), #000 var(--iris));
+  transition: --iris 1s cubic-bezier(.55, 0, .25, 1), opacity .6s ease;
+  will-change: mask, -webkit-mask;
+  animation: curtainFailsafe 0s 11s forwards;
 }
-.curtain-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; transition: opacity .5s ease, transform 1.1s cubic-bezier(.65, 0, .35, 1); }
+.curtain-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; transition: opacity .6s ease, transform 1.2s cubic-bezier(.55, 0, .25, 1); }
 .loader { width: 200px; height: 200px; overflow: visible; }
 .loader * { transform-box: fill-box; transform-origin: center; }
 .loader .drop { fill: var(--gold); opacity: 0; }
 .loader .rip { fill: none; stroke: var(--gold); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; }
 .loader .ring { fill: none; stroke: var(--gold); stroke-width: 1; stroke-dasharray: 277; stroke-dashoffset: 0; transform: rotate(-90deg); }
-.loader .mono { fill: var(--ink); font-family: var(--serif); font-size: 34px; font-weight: 400; letter-spacing: .02em; }
 .loader-words { position: relative; height: 1.4em; min-width: 14ch; text-align: center; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--gold-dark); }
 .loader-words span { position: absolute; inset: 0; opacity: 0; }
 .curtain-word { font-size: 10px; letter-spacing: .6em; text-transform: uppercase; color: var(--muted); padding-left: .6em; }
 .first .curtain-word { display: none; }
 html:not(.first) .loader-words { display: none; }
 
-/* first visit: the full ritual */
-.first .loader .drop { animation: dropFall .75s cubic-bezier(.55, 0, .9, .45) .2s both; }
-.first .loader .rip { animation: ripple 1.7s cubic-bezier(.2, .7, .3, 1) both; }
-.first .loader .r1 { animation-delay: .92s; }
-.first .loader .r2 { animation-delay: 1.12s; }
-.first .loader .r3 { animation-delay: 1.32s; }
-.first .loader .ring { stroke-dashoffset: 277; animation: drawRing 1.3s cubic-bezier(.65, 0, .35, 1) 1s forwards; }
-.first .loader .mono { opacity: 0; animation: fadeIn .9s ease 1.5s forwards; }
-.first .loader .breath { animation: breathe 2s ease-in-out 1.4s both; }
-.first .loader-words .w1 { animation: wordInOut 1.05s ease 1.4s both; }
-.first .loader-words .w2 { animation: fadeIn .7s ease 2.45s forwards; }
+/* first visit: the full ritual (slow and unhurried, about 6s) */
+.first .loader .drop { animation: dropFall 1.25s cubic-bezier(.45, 0, .8, .5) .45s both; }
+.first .loader .rip { animation: ripple 2.8s cubic-bezier(.22, .61, .36, 1) both; }
+.first .loader .r1 { animation-delay: 1.55s; }
+.first .loader .r2 { animation-delay: 1.9s; }
+.first .loader .r3 { animation-delay: 2.25s; }
+.first .loader .ring { stroke-dashoffset: 277; animation: drawRing 2s cubic-bezier(.55, 0, .25, 1) 1.7s forwards; }
+.first .loader .mono { opacity: 0; animation: fadeIn 1.4s ease 2.5s forwards; }
+.first .loader .breath { animation: breathe 3.4s cubic-bezier(.45, 0, .55, 1) 2.5s both; }
+.first .loader-words .w1 { animation: wordInOut 1.9s ease-in-out 2.6s both; }
+.first .loader-words .w2 { animation: fadeIn 1.3s ease-in-out 4.35s forwards; }
 
 @keyframes dropFall {
-  0%   { opacity: 0; transform: translateY(-140px) scale(.85, 1); }
-  18%  { opacity: 1; }
-  88%  { opacity: 1; transform: translateY(0) scale(.95, 1.08); }
-  100% { opacity: 0; transform: translateY(6px) scale(1.6, .25); }
+  0%   { opacity: 0; transform: translateY(-120px) scale(.85, 1); }
+  20%  { opacity: 1; }
+  86%  { opacity: 1; transform: translateY(0) scale(.95, 1.06); }
+  100% { opacity: 0; transform: translateY(5px) scale(1.5, .3); }
 }
 @keyframes ripple {
   0%   { opacity: 0; transform: scale(.4); }
-  6%   { opacity: .9; }
-  100% { opacity: 0; transform: scale(7); }
+  8%   { opacity: .8; }
+  100% { opacity: 0; transform: scale(6); }
 }
 @keyframes breathe {
   0%, 100% { transform: scale(1); }
-  45%      { transform: scale(1.12); }
+  50%      { transform: scale(1.1); }
 }
 @keyframes wordInOut { 0% { opacity: 0; } 35%, 70% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes fadeIn { to { opacity: 1; } }
@@ -232,8 +229,9 @@ html:not(.first) .loader-words { display: none; }
 @keyframes curtainFailsafe { to { visibility: hidden; } }
 
 /* opening: the page appears from the centre outward */
-.curtain.is-up { --iris: 108%; transition: --iris 1.2s cubic-bezier(.65, 0, .35, 1) .28s; animation: none; }
-.curtain.is-up .curtain-inner { opacity: 0; transform: scale(1.15); transition: opacity .3s ease, transform .6s ease; }
+/* the ripple widens while the whole veil dissolves, so it clears like mist rather than a hard hole */
+.curtain.is-up { --iris: 150%; opacity: 0; transition: --iris 2.2s cubic-bezier(.5, 0, .2, 1) .35s, opacity 1.6s cubic-bezier(.4, 0, .2, 1) .75s; animation: none; }
+.curtain.is-up .curtain-inner { opacity: 0; transform: scale(1.08); transition: opacity .55s ease, transform 1.4s cubic-bezier(.55, 0, .25, 1); }
 /* leaving a page: the ripple closes back in, ring only */
 .curtain.is-covering { animation: none; visibility: visible; }
 .curtain.is-covering .drop, .curtain.is-covering .rip, .curtain.is-covering .loader-words { display: none; }
@@ -373,9 +371,6 @@ html:not(.motion) .line > span, html:not(.motion) .slide.is-active .st-main > .e
 .city-row h3 { font-size: clamp(48px, 8vw, 124px); line-height: .95; transition: transform .9s var(--ease-out), color .6s; }
 .city-row p { color: var(--on-dark); font-size: 15px; transition: opacity .6s; }
 .city-row .c-arrow { justify-self: end; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line-dark); display: grid; place-items: center; transition: transform .8s var(--ease-out), background-color .5s, color .5s, border-color .5s; }
-.city-float { position: fixed; top: 0; left: 0; z-index: 30; width: 280px; aspect-ratio: 3/4; margin: -210px 0 0 -140px; overflow: hidden; pointer-events: none; opacity: 0; transform: scale(.85); border-radius: 2px; }
-.city-float img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
-.city-float img.on { opacity: 1; }
 
 /* ---------- Split blocks ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 8vw, 120px); align-items: center; }

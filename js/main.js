@@ -95,13 +95,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (curtain && motionOK) {
     const first = root.classList.contains('first');
-    // First visit: wait for the breath to finish (plus a beat), never longer than 5s.
+    // First visit: wait for the breath to finish (plus a beat), never longer than 7.5s.
     const minHold = new Promise((r) => {
-      if (!first) { setTimeout(r, 250); return; }
+      if (!first) { setTimeout(r, 450); return; }
       let done = false;
       const finish = () => { if (!done) { done = true; setTimeout(r, 350); } };
       curtain.querySelector('.breath')?.addEventListener('animationend', finish, { once: true });
-      setTimeout(finish, 5000);
+      setTimeout(finish, 7500);
     });
     const heroImg = document.querySelector('.slide.is-active img, .ph-media img');
     const imgReady = new Promise((r) => {
@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cap = new Promise((r) => setTimeout(r, 3000));
     Promise.all([minHold, Promise.race([imgReady, cap])]).then(() => {
       curtain.classList.add('is-up');
-      setTimeout(markReady, 250);
+      setTimeout(markReady, 600);
     });
 
     // Drop the curtain before navigating to another page of this site
@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       curtain.classList.add('is-covering');
       curtain.classList.remove('is-up'); // ripple closes back to the centre
-      setTimeout(() => { location.href = url.href; }, 720);
+      setTimeout(() => { location.href = url.href; }, 1000);
     });
 
     // Restore when coming back via the browser's back button (bfcache)
