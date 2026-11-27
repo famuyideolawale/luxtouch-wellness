@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Session | Lux Touch Wellness</title>
+<meta name="description" content="Book a mobile massage in Lagos, Abuja or Port Harcourt.">
+<meta property="og:title" content="Book a Session | Lux Touch Wellness">
+<meta property="og:description" content="Book a mobile massage in Lagos, Abuja or Port Harcourt.">
+<meta property="og:image" content="assets/images/hero-slide-1.jpg?v=2">
+<link rel="icon" href="assets/images/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=2">
+</head>
+<body>
+<header class="site-header">
+<div class="wrap nav">
+<a class="brand" href="index.html" aria-label="Lux Touch Wellness home">
+<span class="brand-mark" aria-hidden="true">LT</span>
+<span class="brand-name"><strong>LUX TOUCH</strong><small>WELLNESS</small></span>
+</a>
+<nav aria-label="Main">
+<ul class="nav-links" id="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="corporate.html">Corporate &amp; Hotels</a></li>
+<li><a href="products.html">Products</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html" aria-current="page">Contact</a></li>
+</ul>
+</nav>
+<a class="btn btn-solid" href="contact.html">Book a session</a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</div>
+</header>
+<main>
+<section class="page-hero">
+<img src="assets/images/svc-hot-stone.jpg?v=2" alt="" aria-hidden="true">
+<div class="wrap"><p class="eyebrow light">Book a session</p><h1>Tell us when and where</h1><p>Fill in the form and it opens WhatsApp with your booking details ready to send.</p></div>
+</section>
+
+<section class="section">
+<div class="wrap split" style="align-items:start">
+<form class="form reveal" id="booking-form">
+<div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+<div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+<div class="field full"><label for="treatment">Treatment</label><select id="treatment" name="treatment" required>
+<option value="Swedish Massage" data-key="swedish">Swedish Massage</option>
+<option value="Deep Tissue Massage" data-key="deep-tissue">Deep Tissue Massage</option>
+<option value="Sports and Recovery" data-key="sports">Sports &amp; Recovery</option>
+<option value="Aromatherapy Massage" data-key="aromatherapy">Aromatherapy Massage</option>
+<option value="Hot Stone Massage" data-key="hot-stone">Hot Stone Massage</option>
+<option value="Back, Neck and Shoulder" data-key="back-neck">Back, Neck &amp; Shoulder</option>
+<option value="Foot and Scalp Massage" data-key="foot-scalp">Foot &amp; Scalp Massage</option>
+<option value="Waxing" data-key="waxing">Waxing</option>
+<option value="Corporate / hotel enquiry" data-key="corporate">Corporate / hotel enquiry</option>
+<option value="Wellness products" data-key="products">Wellness products</option>
+</select></div>
+<div class="field"><label for="city">City</label><select id="city" name="city" required><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option></select></div>
+<div class="field"><label for="place">Where</label><select id="place" name="place"><option>Home</option><option>Hotel</option><option>Office</option></select></div>
+<div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" required></div>
+<div class="field"><label for="time">Preferred time</label><input id="time" name="time" type="time" required></div>
+<div class="field full"><label for="notes">Anything we should know? (optional)</label><textarea id="notes" name="notes"></textarea></div>
+<div class="field full"><button class="btn btn-solid" type="submit">Send booking on WhatsApp</button><p class="form-note">We'll reply to confirm your therapist, price and arrival time.</p></div>
+</form>
+<div class="stack reveal">
+<p class="eyebrow">Reach us directly</p>
+<ul class="contact-list">
+<li><small>WhatsApp</small><a href="#" data-whatsapp="">[YOUR NUMBER]</a></li>
+<li><small>Instagram</small><a href="https://www.instagram.com/luxtouch.wellness/" target="_blank" rel="noopener">@luxtouch.wellness</a></li>
+<li><small>Cities</small><span>Lagos · Abuja · Port Harcourt</span></li>
+<li><small>We come to</small><span>Homes · Hotels · Offices</span></li>
+</ul>
+</div>
+</div>
+</section>
+<script>
+  // Preselect the treatment when arriving from a "Book" button
+  (function () {
+    var key = new URLSearchParams(location.search).get('treatment');
+    if (!key) return;
+    var opt = document.querySelector('#treatment option[data-key="' + key + '"]');
+    if (opt) opt.selected = true;
+  })();
+</script>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div>
+<a class="brand" href="index.html" aria-label="Lux Touch Wellness home">
+<span class="brand-mark" aria-hidden="true">LT</span>
+<span class="brand-name"><strong>LUX TOUCH</strong><small>WELLNESS</small></span>
+</a>
+<p>Mobile massage &amp; body wellness. Professional self-care, delivered to you.</p>
+</div>
+<div>
+<h4>Explore</h4>
+<ul>
+<li><a href="services.html">Treatments</a></li>
+<li><a href="corporate.html">Corporate &amp; Hotels</a></li>
+<li><a href="products.html">Wellness products</a></li>
+<li><a href="about.html">About us</a></li>
+</ul>
+</div>
+<div>
+<h4>We serve</h4>
+<ul>
+<li>Lagos</li>
+<li>Abuja</li>
+<li>Port Harcourt</li>
+</ul>
+</div>
+<div>
+<h4>Book</h4>
+<ul>
+<li><a href="#" data-whatsapp="">WhatsApp</a></li>
+<li><a href="https://www.instagram.com/luxtouch.wellness/" target="_blank" rel="noopener">Instagram @luxtouch.wellness</a></li>
+<li><a href="contact.html">Booking form</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span data-year>2026</span> Lux Touch Wellness. CAC-registered business.</span>
+<span>Home · Hotel · Corporate</span>
+</div>
+</div>
+</footer>
+<script src="js/main.js?v=2"></script>
+</body>
+</html>
