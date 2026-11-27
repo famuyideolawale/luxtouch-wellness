@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Book a Session | Lux Touch Wellness</title>
 <meta name="description" content="Book a mobile massage on WhatsApp in Lagos, Abuja or Port Harcourt.">
 <meta name="theme-color" content="#110E0B">
 <meta property="og:title" content="Book a Session | Lux Touch Wellness">
 <meta property="og:description" content="Book a mobile massage on WhatsApp in Lagos, Abuja or Port Harcourt.">
-<meta property="og:image" content="assets/images/svc-hot-stone.jpg?v=5">
-<link rel="icon" href="assets/images/favicon.svg?v=5" type="image/svg+xml">
+<meta property="og:image" content="assets/images/svc-hot-stone.jpg?v=7">
+<link rel="icon" href="assets/images/favicon.svg?v=7" type="image/svg+xml">
 <script>(function(d){var c=d.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('motion','gs-pending');try{if(!sessionStorage.getItem('lt-v')){c.add('first');sessionStorage.setItem('lt-v','1')}}catch(e){}}})(document)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=5">
+<link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
 </header>
 <main id="main">
 <section class="page-hero">
-<div class="ph-media"><img src="assets/images/svc-hot-stone.jpg?v=5" alt="" fetchpriority="high"></div>
+<div class="ph-media"><img src="assets/images/svc-hot-stone.jpg?v=7" alt="" fetchpriority="high"></div>
 <span class="ph-index" aria-hidden="true">06 — Contact</span>
 <div class="wrap">
 <div class="ph-main"><p class="eyebrow light" data-reveal>Book a session</p><h1 data-split>Tell us <em>when and where</em></h1></div>
@@ -58,24 +58,25 @@
 <div class="field"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
 <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
 <div class="field full"><label for="treatment">Treatment</label><select id="treatment" name="treatment" required>
-<option value="Swedish Massage" data-key="swedish">Swedish Massage · from ₦150,000</option>
-<option value="Deep Tissue Massage" data-key="deep-tissue">Deep Tissue Massage · from ₦200,000</option>
-<option value="Sports and Recovery" data-key="sports">Sports &amp; Recovery · from ₦220,000</option>
-<option value="Aromatherapy Massage" data-key="aromatherapy">Aromatherapy Massage · from ₦170,000</option>
-<option value="Hot Stone Massage" data-key="hot-stone">Hot Stone Massage · from ₦350,000</option>
-<option value="Back, Neck and Shoulder" data-key="back-neck">Back, Neck &amp; Shoulder · from ₦100,000</option>
-<option value="Foot and Scalp Massage" data-key="foot-scalp">Foot &amp; Scalp Massage · from ₦100,000</option>
-<option value="Waxing" data-key="waxing">Waxing · from ₦100,000</option>
+<option value="Swedish Massage" data-key="swedish" data-rates='{"60 min": 150000, "90 min": 200000}'>Swedish Massage · from ₦150,000</option>
+<option value="Deep Tissue Massage" data-key="deep-tissue" data-rates='{"60 min": 200000, "90 min": 260000}'>Deep Tissue Massage · from ₦200,000</option>
+<option value="Sports and Recovery" data-key="sports" data-rates='{"60 min": 220000, "90 min": 280000}'>Sports &amp; Recovery · from ₦220,000</option>
+<option value="Aromatherapy Massage" data-key="aromatherapy" data-rates='{"60 min": 170000, "90 min": 220000}'>Aromatherapy Massage · from ₦170,000</option>
+<option value="Hot Stone Massage" data-key="hot-stone" data-rates='{"75 min": 350000, "90 min": 450000}'>Hot Stone Massage · from ₦350,000</option>
+<option value="Back, Neck and Shoulder" data-key="back-neck" data-rates='{"30 min": 100000, "45 min": 130000}'>Back, Neck &amp; Shoulder · from ₦100,000</option>
+<option value="Foot and Scalp Massage" data-key="foot-scalp" data-rates='{"30 min": 100000, "45 min": 130000}'>Foot &amp; Scalp Massage · from ₦100,000</option>
+<option value="Waxing" data-key="waxing" data-rates='{"By area": 100000}'>Waxing · from ₦100,000</option>
 <option value="Corporate / hotel enquiry" data-key="corporate">Corporate / hotel enquiry</option>
 <option value="Wellness products" data-key="products">Wellness products</option>
 </select></div>
 <div class="field"><label for="duration">Duration</label><select id="duration" name="duration"><option>30 min</option><option>45 min</option><option selected>60 min</option><option>75 min</option><option>90 min</option><option>Not sure yet</option></select></div>
-<div class="field"><label for="extra">Extra time</label><select id="extra" name="extra"><option>None</option><option>+1 hour (from ₦30,000)</option><option>+2 hours (from ₦60,000)</option></select></div>
+<div class="field"><span class="label" id="extra-label">Extra time</span><div class="extra"><div class="extra-info"><span class="extra-label">Extra time</span><span class="extra-price">₦30,000 / hr</span></div><div class="stepper" role="group" aria-labelledby="extra-label"><button type="button" data-step="-1" aria-label="Remove an hour"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14"/></svg></button><output aria-live="polite">None</output><button type="button" data-step="1" aria-label="Add an hour"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div><input type="hidden" name="extra" value="0"></div>
 <div class="field"><label for="city">City</label><select id="city" name="city" required><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option></select></div>
 <div class="field"><label for="place">Where</label><select id="place" name="place"><option>Home</option><option>Hotel</option><option>Office</option></select></div>
 <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" required></div>
 <div class="field"><label for="time">Preferred time</label><input id="time" name="time" type="time" required></div>
 <div class="field full"><label for="notes">Anything we should know? (optional)</label><textarea id="notes" name="notes"></textarea></div>
+<p class="field full form-total" aria-live="polite"><span>Estimated total</span><strong>—</strong></p>
 <div class="field full submit"><button class="btn btn-solid" type="submit">Send booking on WhatsApp</button><p class="note">We'll reply to confirm your therapist, price and arrival time.</p></div>
 </form>
 <div class="stack">
@@ -91,6 +92,7 @@
 </div>
 </section>
 </main>
+<a class="mobile-book" href="#" data-whatsapp="" aria-label="Book a session on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>Book on WhatsApp</a>
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-top">
@@ -128,7 +130,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="js/main.js?v=5" defer></script>
-<script src="js/motion.js?v=5" defer></script>
+<script src="js/main.js?v=7" defer></script>
+<script src="js/motion.js?v=7" defer></script>
 </body>
 </html>

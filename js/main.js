@@ -44,6 +44,24 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  // ---------- Sticky "Book on WhatsApp" bar (phones) ----------
+  // Shows once the visitor is past the first screen; steps aside when a
+  // booking area (CTA band, booking form, footer) is already on screen.
+  const bookBar = document.querySelector('.mobile-book');
+  if (bookBar) {
+    const blockers = new Set();
+    const update = () => bookBar.classList.toggle('is-on', window.scrollY > window.innerHeight * 0.6 && blockers.size === 0);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => (en.isIntersecting ? blockers.add(en.target) : blockers.delete(en.target)));
+        update();
+      });
+      document.querySelectorAll('.cta-band, #booking-form, .site-footer, .booker').forEach((el) => io.observe(el));
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
   // ---------- Mobile menu ----------
   const toggle = document.querySelector('.nav-toggle');
   const links = document.querySelector('.nav-links');
@@ -175,9 +193,96 @@ document.addEventListener('DOMContentLoaded', () => {
     else document.addEventListener('lux:ready', play, { once: true });
   }
 
+  // ---------- Hour picker: session length + extra hours, live total ----------
+  const EXTRA_RATE = 30000; // naira per extra hour
+  const MAX_EXTRA = 4;
+  const naira = (n) => `₦${n.toLocaleString('en-NG')}`;
+  const hours = (n) => (n === 1 ? '1 hr' : `${n} hrs`);
+
+  // Wires one "− 0 hrs +" control; calls onChange(hours) on every change.
+  const makeStepper = (root, onChange) => {
+    const out = root.querySelector('output');
+    const minus = root.querySelector('[data-step="-1"]');
+    const plus = root.querySelector('[data-step="1"]');
+    const price = root.closest('.extra')?.querySelector('.extra-price');
+    let value = 0;
+    const set = (n) => {
+      value = Math.max(0, Math.min(MAX_EXTRA, n));
+      out.textContent = value ? hours(value) : 'None';
+      minus.disabled = value === 0;
+      plus.disabled = value === MAX_EXTRA;
+      if (price) price.textContent = value ? `+${naira(value * EXTRA_RATE)}` : `${naira(EXTRA_RATE)} / hr`;
+      onChange(value);
+    };
+    minus.addEventListener('click', () => set(value - 1));
+    plus.addEventListener('click', () => set(value + 1));
+    set(0);
+  };
+
+  // Services page: each treatment card
+  document.querySelectorAll('.booker').forEach((card) => {
+    const name = card.dataset.treatment;
+    const rates = [...card.querySelectorAll('.rate')];
+    const totalEl = card.querySelector('.total strong');
+    const book = card.querySelector('.book');
+    let chosen = rates[0];
+    let extra = 0;
+    const render = () => {
+      const base = Number(chosen.dataset.price);
+      const from = chosen.hasAttribute('data-from') ? 'from ' : '';
+      const total = base + extra * EXTRA_RATE;
+      totalEl.textContent = `${from}${naira(total)}`;
+      book.href = whatsappLink([
+        `Hello Lux Touch Wellness, I'd like to book ${name}.`,
+        `Session: ${chosen.dataset.dur} (${from}${naira(base)})`,
+        extra ? `Extra time: ${hours(extra)} (${naira(extra * EXTRA_RATE)})` : '',
+        `Total: ${from}${naira(total)}`,
+        'My city and preferred date/time: '
+      ].filter(Boolean).join('\n'));
+    };
+    rates.forEach((r) => r.addEventListener('click', () => {
+      chosen = r;
+      rates.forEach((x) => x.setAttribute('aria-checked', String(x === r)));
+      render();
+    }));
+    const stepEl = card.querySelector('.stepper');
+    if (stepEl) makeStepper(stepEl, (v) => { extra = v; render(); });
+    else render();
+  });
+
   // ---------- Booking form ----------
   const form = document.querySelector('#booking-form');
   if (form) {
+    const treatment = form.querySelector('#treatment');
+    const duration = form.querySelector('#duration');
+    const extraInput = form.querySelector('input[name="extra"]');
+    const totalEl = form.querySelector('.form-total strong');
+    const GENERIC = ['30 min', '45 min', '60 min', '75 min', '90 min'];
+    let extra = 0;
+
+    const rates = () => {
+      try { return JSON.parse(treatment.selectedOptions[0]?.dataset.rates || 'null'); } catch { return null; }
+    };
+    const fillDurations = () => {
+      const r = rates();
+      const keep = duration.value;
+      const opts = r ? Object.entries(r).map(([d, p]) => [d, `${d} · ${naira(p)}`]) : GENERIC.map((d) => [d, d]);
+      duration.innerHTML = '';
+      [...opts, ['Not sure yet', 'Not sure yet']].forEach(([v, label]) => duration.add(new Option(label, v)));
+      if ([...duration.options].some((o) => o.value === keep)) duration.value = keep;
+    };
+    const estimate = () => {
+      const r = rates();
+      const base = r && r[duration.value];
+      if (!base) return null;
+      const from = treatment.selectedOptions[0]?.dataset.key === 'waxing' ? 'from ' : '';
+      return `${from}${naira(base + extra * EXTRA_RATE)}`;
+    };
+    const render = () => {
+      extraInput.value = String(extra);
+      totalEl.textContent = estimate() || 'Confirmed on WhatsApp';
+    };
+
     // Preselect treatment / city when arriving from a link
     const params = new URLSearchParams(location.search);
     const key = params.get('treatment');
@@ -191,16 +296,25 @@ document.addEventListener('DOMContentLoaded', () => {
       if (opt) opt.selected = true;
     }
 
+    fillDurations();
+    treatment.addEventListener('change', () => { fillDurations(); render(); });
+    duration.addEventListener('change', render);
+    const stepEl = form.querySelector('.stepper');
+    if (stepEl) makeStepper(stepEl, (v) => { extra = v; render(); });
+    render();
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = new FormData(form);
+      const est = estimate();
       const msg = [
         'Hello Lux Touch Wellness, I would like to book a session.',
         `Name: ${d.get('name')}`,
         `Phone: ${d.get('phone')}`,
         `Treatment: ${d.get('treatment')}`,
         `Duration: ${d.get('duration')}`,
-        d.get('extra') && d.get('extra') !== 'None' ? `Extra time: ${d.get('extra')}` : '',
+        extra ? `Extra time: ${hours(extra)} (${naira(extra * EXTRA_RATE)})` : '',
+        est ? `Estimated total: ${est}` : '',
         `City: ${d.get('city')}`,
         `Location type: ${d.get('place')}`,
         `Preferred date & time: ${d.get('date')} ${d.get('time')}`,
