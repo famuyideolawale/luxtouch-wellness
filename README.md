@@ -2,6 +2,17 @@
 
 Plain HTML, CSS and JavaScript. No build step.
 
+## Motion
+- `js/main.js` — core behaviour (booking form, WhatsApp links, menu, hero slider, page curtain). No dependencies.
+- `js/motion.js` — animation layer using GSAP 3.12.5 + ScrollTrigger and Lenis smooth scroll (loaded from CDN).
+  If the CDN is unreachable or a visitor has "reduce motion" turned on, the site still works and shows all content, just without animation.
+- Animation hooks in the HTML: `data-split` / `data-reveal` (gentle fade up), `data-stagger` (children fade up in sequence),
+  `data-img-reveal` (image fades in and settles).
+
+## Prices
+Treatment prices and durations are on `services.html` (and the "from" prices on `index.html` and in the `contact.html` form).
+Every Book button opens WhatsApp with the treatment, duration and price filled in.
+
 ## Run locally (port 5935)
 - Double-click `start-server.bat`, or
 - In this folder run: `python -m http.server 5935` (or `npx serve -l 5935 .`)
@@ -12,7 +23,7 @@ Plain HTML, CSS and JavaScript. No build step.
 
 ## Before going live
 1. Put the WhatsApp number in `js/main.js` → `WHATSAPP_NUMBER` (e.g. `2348012345678`). Until then, booking buttons open Instagram.
-2. Replace every `[YOUR PRICE]`, `[YOUR NUMBER]` and `[ADD YOUR STORY…]` placeholder.
+2. Replace the remaining `[YOUR PRICE]` (products), `[YOUR NUMBER]` and `[ADD YOUR STORY…]` placeholder.
 3. Swap stock photos in `assets/images/` for your own shoot when ready (keep the same file names).
 
 ## Photo credits
