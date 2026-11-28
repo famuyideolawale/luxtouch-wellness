@@ -365,9 +365,10 @@ html:not(.motion) .line > span, html:not(.motion) .slide.is-active .st-main > .e
 .cities-sec { overflow: hidden; }
 .city-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-dark); }
 .city-row { border-bottom: 1px solid var(--line-dark); }
-.city-row a { position: relative; display: grid; grid-template-columns: 80px minmax(0, 1fr) minmax(0, 360px) 64px; align-items: center; gap: 24px; padding: clamp(24px, 3.4vw, 44px) 0; text-decoration: none; }
+.city-row a { position: relative; display: grid; grid-template-columns: 80px minmax(0, 1fr) minmax(0, 300px) 64px; align-items: center; gap: 24px; padding: clamp(24px, 3.4vw, 44px) 0; text-decoration: none; }
 .city-row .c-idx { font-family: var(--serif); font-size: 16px; color: var(--gold-light); }
-.city-row h3 { font-size: clamp(48px, 8vw, 124px); line-height: .95; transition: transform .9s var(--ease-out), color .6s; }
+/* one line, always: sized to fit the longest name (Port Harcourt) and never restyled on hover */
+.city-row h3 { font-size: clamp(38px, 6.2vw, 108px); line-height: 1; white-space: nowrap; transition: transform .9s var(--ease-out), color .6s; }
 .city-row p { color: var(--on-dark); font-size: 15px; transition: opacity .6s; }
 .city-row .c-arrow { justify-self: end; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line-dark); display: grid; place-items: center; transition: transform .8s var(--ease-out), background-color .5s, color .5s, border-color .5s; }
 
@@ -537,7 +538,7 @@ html:not(.motion) .line > span, html:not(.motion) .slide.is-active .st-main > .e
   .tcard:hover h3 { color: var(--gold-light); }
   .tcard-end:hover { background: rgba(212, 181, 124, .08); border-color: var(--gold); }
   .tcard-end:hover .circle { transform: rotate(-45deg); background: var(--gold-light); color: var(--ink); }
-  .city-row a:hover h3 { transform: translateX(28px); color: var(--gold-light); font-style: italic; }
+  .city-row a:hover h3 { transform: translateX(16px); color: var(--gold-light); }
   .city-row a:hover .c-arrow { transform: rotate(-45deg); background: var(--gold-light); border-color: var(--gold-light); color: var(--ink); }
   .city-list:hover .city-row a:not(:hover) h3 { color: rgba(245, 239, 230, .28); }
   .svc:hover::before { opacity: 1; }
@@ -655,3 +656,6 @@ html:not(.motion) .line > span, html:not(.motion) .slide.is-active .st-main > .e
   .link-arrow { min-height: 44px; }
   .contact-list a { display: block; min-height: 44px; }
 }
+
+/* the smallest phones: shrink the city names so Port Harcourt still fits on one line */
+@media (max-width: 680px) { .city-row h3 { font-size: min(38px, 9.6vw); } }
